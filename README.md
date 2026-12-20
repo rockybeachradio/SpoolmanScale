@@ -1,3 +1,8 @@
+# FORK INFO
+Changes compared to original Repo: Display UI.
+
+
+
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="images/logo_1.jpeg">
@@ -5,10 +10,6 @@
   <img src="images/logo_2.jpeg" width="300">
 </picture>
 </div>
-
-# FORK INFO
-Changes compared to original Repo: Display UI.
----
 
 
 # SpoolmanScale
