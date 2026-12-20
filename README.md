@@ -1,6 +1,8 @@
 # FORK INFO
-Changes compared to original Repo: Display UI. <br>
-Branch: slim-ui - https://github.com/rockybeachradio/SpoolmanScale/tree/slim-ui
+What is diffrnet compared to Niko's Repo? The Display UI <br>
+Details about what is changed compared to the Niko's Repo can be found in the release notes and Readme of the Branch: "slim-ui" <br>
+Branch: slim-ui - https://github.com/rockybeachradio/SpoolmanScale/tree/slim-ui <br>
+Pull Request in Niko's Repo: https://github.com/Niko11111/SpoolmanScale/pull/132 <br>
 <br>
 <br>
 <br>
@@ -9,6 +11,7 @@ Branch: slim-ui - https://github.com/rockybeachradio/SpoolmanScale/tree/slim-ui
 <br>
 <br>
 <br>
+
 
 <div align="center">
 <picture>
