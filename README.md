@@ -6,6 +6,11 @@
 </picture>
 </div>
 
+# FORK INFO
+Änderung im vergleich zu original Repo: Display UI.
+
+
+
 # SpoolmanScale
 
 ### *One Scale to rule them all.*
