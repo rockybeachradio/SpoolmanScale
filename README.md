@@ -1,5 +1,6 @@
 # FORK INFO
 Changes compared to original Repo: Display UI.
+Zu finden in Branceh "slim-ui": https://github.com/rockybeachradio/SpoolmanScale/tree/slim-ui
 <br>
 <br>
 <br>
