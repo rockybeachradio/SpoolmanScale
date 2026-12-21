@@ -1,16 +1,20 @@
 # FORK INFO
-What is diffrnet compared to Niko's Repo? The Display UI <br>
-Branch: slim-ui - https://github.com/rockybeachradio/SpoolmanScale/tree/slim-ui <br>
-Details about what is changed compared to the Niko's Repo can be found in the release notes or on this page in the chapter "Slim UI (two-card layout)" <br>
-Pull Request in Niko's Repo: https://github.com/Niko11111/SpoolmanScale/pull/132 <br>
-<br>
+What is diffrnet compared to Niko's Repo? The Display UI and some improvements. <br>
 I am more on the side of KIS and designed the UI with what I need for my day by day usage. As everybody is different, I created the UI in a way that both layout can life side by side.<br>
+Details about what is different compared to the Niko's Repo can be found in the release notes or on this readme page. <br>
 <br>
-As my Fork is using Niko's Main Branch as base, I will update mine with you releases. When i find the time...<br>
+
+Branch with the changes: slim-ui - https://github.com/rockybeachradio/SpoolmanScale/tree/slim-ui <br>
+As my Fork is using Niko's Main Branch as base, I will update mine with his releases. When i find the time to do so.<br>
+<br>
+
+A Pull Request is created in Niko's Repo to merge my adaptions: https://github.com/Niko11111/SpoolmanScale/pull/132 <br>
+<br>
 <br>
 
 
----
+
+
 # Simplified UI
 
 > [!NOTE]
@@ -39,7 +43,9 @@ The **Slim layout** shows just two large cards on the 480×320 display: on the l
 | <img src="docs/slim-ui/08-settings-switches-slider.png" width="360"><br>**iOS-style switches and the hold-time slider** (*Settings › Spools & Scale*) – every on/off option has a switch on the right of its row (here *Location on removal* with its **?** help circle). Only the switch itself reacts to a tap, and an active row stays neutral: the green switch alone shows the state. Right below sits the **0–60 s** slider *Spool stays shown after lifting*. | <img src="docs/slim-ui/09-settings-timeouts.png" width="360"><br>**Scroll-protected sliders** (*Settings › Display*) – brightness plus **Dim after**, **Screen off after** and **Deep sleep after** are sliders (0 = never, value shown live, saved when you let go). Scrolling a list with a finger that lands on a slider scrolls the list and leaves the value untouched; only a horizontal drag or a plain tap sets it. |
 
 
----
+
+
+
 # What's new?
 
 - **Compact Diagnostics screen** *(slim.8)* – under **Settings › System › Diagnostics**: live 1 s overview of Scale (net weight, raw, calibration), NFC reader & last UID, WiFi (SSID, IP, RSSI), active Backend, Free Heap / PSRAM, and System uptime / firmware version.
@@ -65,7 +71,9 @@ The **Slim layout** shows just two large cards on the 480×320 display: on the l
 - **Lifting the spool leaves the *Spool by ID* flow** *(slim.13)* – a spool without an NFC tag has no tag whose loss would tell it is gone, so the scale does: lift the spool off the scale during *Spool by ID* (the number pad) or the *New / Copy* menu and lists started from it, and after the hold time the scale returns to the start screen. Put it back in time and nothing happens; a running write, create or question is never interrupted. In the *New / Copy* menu the first tile now reads **New from Filament** and wraps to two lines when it needs to.
 - **Own updates** – the scale's update button and update check pull the firmware from this fork.
 
----
+
+
+
 # Installation
 
 - **First install / switching from the original:** open the dedicated [web flasher](https://rockybeachradio.github.io/SpoolmanScale/) in Chrome/Edge and flash the scale over USB (do *not* erase memory, so your WiFi, backend and scale settings are kept). Alternatively, upload `SpoolmanScale.bin` from the [Releases](https://github.com/rockybeachradio/SpoolmanScale/releases) page in the scale's web interface.
@@ -74,6 +82,6 @@ The **Slim layout** shows just two large cards on the 480×320 display: on the l
 [![Latest Slim release](https://img.shields.io/github/v/release/rockybeachradio/SpoolmanScale?style=for-the-badge&color=28d49a&label=Slim%20release)](https://github.com/rockybeachradio/SpoolmanScale/releases/latest)
 
 
----
+
 # Niko's Readme
 Can be found in my Fork: https://github.com/rockybeachradio/SpoolmanScale/tree/main
