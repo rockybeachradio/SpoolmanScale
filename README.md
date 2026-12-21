@@ -9,7 +9,7 @@ I am more on the side of KIS and designed the UI with what I need for my day by 
 As my Fork is using Niko's Main Branch as base, I will update mine with you releases. When i find the time...<br>
 <br>
 
-## Slim UI (two-card layout)
+## Simplified UI
 
 > [!NOTE]
 > This fork ([rockybeachradio/SpoolmanScale](https://github.com/rockybeachradio/SpoolmanScale), branch `slim-ui`) builds on SpoolmanScale **v0.9.3** and adds a decluttered main display. Versions are named like the original plus a suffix, e.g. `v0.9.3-slim.5`.
