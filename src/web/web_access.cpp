@@ -4,6 +4,7 @@
 
 #include <Arduino.h>
 #include <WiFi.h>
+#include <lwip/netdb.h>
 #include <string.h>
 #include "mbedtls/base64.h"
 
@@ -238,7 +239,20 @@ static bool fromBackendHost(WebServer &srv) {
 
   if (!cached_ok || strcmp(cached_for, host) != 0) {
     cached_ok = cached_ip.fromString(host);
-    if (!cached_ok) cached_ok = (WiFi.hostByName(host, cached_ip) == 1);
+    if (!cached_ok) {
+      // lwip_getaddrinfo() instead of WiFi.hostByName(): see host_lookup.cpp,
+      // hostByName() can clear the DNS cache without the lwIP core lock.
+      struct addrinfo hints;
+      memset(&hints, 0, sizeof(hints));
+      hints.ai_socktype = SOCK_STREAM;
+      hints.ai_family   = AF_INET;
+      struct addrinfo* res = nullptr;
+      if (lwip_getaddrinfo(host, "0", &hints, &res) == 0 && res) {
+        cached_ip = IPAddress(((struct sockaddr_in*)res->ai_addr)->sin_addr.s_addr);
+        cached_ok = true;
+      }
+      if (res) lwip_freeaddrinfo(res);
+    }
     strncpy(cached_for, host, sizeof(cached_for) - 1);
     cached_for[sizeof(cached_for) - 1] = '\0';
   }

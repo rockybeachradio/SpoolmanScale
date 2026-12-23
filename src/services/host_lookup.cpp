@@ -1,7 +1,7 @@
 #include "services/host_lookup.h"
 
 #include <Arduino.h>
-#include <Network.h>
+#include <lwip/netdb.h>
 #include <string.h>
 #include <freertos/FreeRTOS.h>
 
@@ -84,8 +84,25 @@ static void setChecking(bool on) {
 }
 
 static int lookUp(const char* host) {
-  IPAddress ip;
-  return Network.hostByName(host, ip);   // 1 on success, an lwIP error otherwise
+  // Not Network.hostByName(): on the first lookup after boot, and whenever the
+  // IP state changed, core 3.3 calls dns_clear_cache() without the lwIP core
+  // lock. If another lookup is still outstanding - the device name check
+  // starts one right after WiFi connects once a domain is set - clearing it
+  // frees the DNS UDP pcb in udp_remove(), which asserts "Required to lock
+  // TCPIP core functionality!" and reboots the scale on every boot.
+  // lwip_getaddrinfo() is the call hostByName() makes afterwards and locks
+  // correctly itself; the answer is the same, mDNS ".local" included.
+  struct addrinfo hints;
+  memset(&hints, 0, sizeof(hints));
+  hints.ai_socktype = SOCK_STREAM;
+  hints.ai_family   = AF_UNSPEC;
+  struct addrinfo* res = nullptr;
+  const int err = lwip_getaddrinfo(host, "0", &hints, &res);
+  if (err == 0) {
+    if (res) lwip_freeaddrinfo(res);
+    return 1;
+  }
+  return err ? err : -1;   // 1 on success, an lwIP error otherwise
 }
 
 // Kept out of the task function: the task deletes itself and never returns
